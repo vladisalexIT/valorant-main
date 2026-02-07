@@ -1,0 +1,275 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&display=swap');
+
+:root {
+    --color-light: #ffffff;
+    --font-primary: 'Druk Wide', sans-serif;
+    --second-family: "Montserrat", sans-serif;
+}
+
+body {
+    margin: 0;
+    font-family: var(--second-family);
+    font-weight: 400;
+    font-size: 16px;
+    letter-spacing: 0.1em;
+    color: #1f2326;
+    /* background-color: #000; */
+    min-height: 100vh;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+h1,
+h2,
+h3,
+p {
+    margin: 0;
+}
+
+ul {
+    padding: 0;
+    list-style: none;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    background: none;
+    border: none;
+    font: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    cursor: pointer;
+}
+
+.container {
+    max-width: 1680px;
+    padding-inline: 40px;
+    margin-inline: auto;
+}
+
+.header {
+    min-height: 85px;
+    padding-block: 20px;
+    font-weight: 700;
+    font-size: 14px;
+    background-color: #1F2326;
+    color: var(--color-light);
+}
+
+.header__container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.header__logo-riot {
+    padding-right: 30px;
+    border-right: 2px solid var(--color-light);
+}
+
+.header__logo-val {
+    padding-left: 30px;
+}
+
+.header__nav {
+    margin-right: auto;
+}
+
+.header__nav-list {
+    display: flex;
+    gap: 25px;
+}
+
+.header__nav-link {
+    color: var(--color-light);
+}
+
+.header__user {
+    display: flex;
+    align-items: center;
+    column-gap: 15px;
+    font-weight: 700;
+}
+
+.header__ava {
+    width: 40px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.main {}
+
+.agents {
+    min-height: calc(100vh - 85px);
+    padding-top: 60px;
+    padding-bottom: 20px;
+
+    font-family: var(--font-primary);
+    font-weight: 500;
+
+    background-image: url(./images/bg2.jpg);
+    background-position: center;
+    background-size: cover;
+}
+
+.agents__container {}
+
+.characters {
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    gap: 70px;
+}
+
+.characters__logo {
+    display: inline-flex;
+    align-items: end;
+    gap: 20px;
+
+    padding-bottom: 40px;
+    border-bottom: 8px solid rgba(31, 35, 38, 0.5);
+}
+
+.characters__logo-img {
+    width: 60px;
+}
+
+.characters__logo-title {
+    font-weight: 500;
+    font-size: 70px;
+    letter-spacing: 0.1em;
+    color: transparent;
+    -webkit-text-stroke: 1px #ffffff;
+    text-stroke: 1px #ffffff;
+    writing-mode: tb-rl;
+}
+
+.characters__wrapper {
+    display: flex;
+    align-items: center;
+    gap: 70px;
+}
+
+.character {
+    position: relative;
+    width: 230px;
+    height: 520px;
+
+    background-color: #1F2326;
+    background:
+        linear-gradient(135deg, transparent 14px, #1a1b1e 0);
+}
+
+.characters__img {
+    max-width: 100%;
+}
+
+.character__info {
+    writing-mode: tb-rl;
+    position: absolute;
+    left: -25px;
+    top: 22px;
+}
+
+.character__country {
+    font-size: 16px;
+    letter-spacing: 0.1em;
+    color: #ff4656;
+}
+
+.character__name {
+    font-size: 42px;
+    letter-spacing: 0.1em;
+    color: transparent;
+    -webkit-text-stroke: 1px #ffffff;
+    text-stroke: 1px #ffffff;
+}
+
+.character__abilities {
+    position: absolute;
+    bottom: -20px;
+    right: -20px;
+    padding: 10px 0px;
+    width: 100%;
+    background-color: #1F2326;
+    border: 2px solid #f8f8f8;
+
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+}
+
+.character__ability {
+    width: 40px;
+    height: 50px;
+}
+
+.abilities {
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+    margin-top: 40px;
+}
+
+.ability {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    padding: 10px 20px;
+    width: 350px;
+    background-color: var(--color-light);
+    background:
+        linear-gradient(135deg, transparent 14px, #f8f8f8 0);
+}
+
+.ability::after {
+    content: "";
+    position: absolute;
+    right: 40px;
+    bottom: 0;
+    width: 80px;
+    height: 60%;
+    background-color: #FF4656;
+}
+
+.ability__textbox {
+    position: relative;
+    z-index: 5;
+    width: 340px;
+}
+
+.ability__level {
+    font-size: 18px;
+    color: #c4c4c4;
+}
+
+.ability__effect {
+    margin-bottom: 10px;
+    font-size: 14px;
+    color: #000000;
+}
+
+.ability__desc {
+    font-family: var(--second-family);
+    font-weight: 400;
+    font-size: 14px;
+    letter-spacing: 0.1em;
+    color: #1f2326;
+}
+
+.ability__img {
+    position: relative;
+    z-index: 5;
+    width: 80px;
+    aspect-ratio: 1;
+    object-fit: contain;
+}
