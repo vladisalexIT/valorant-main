@@ -88,7 +88,24 @@ button {
 }
 
 .header__nav-link {
+    position: relative;
     color: var(--color-light);
+}
+
+.header__nav-link::before {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--color-light);
+    transition: 0.3s;
+}
+
+.header__nav-link:hover::before {
+    width: 100%;
+    left: 0;
 }
 
 .header__user {
@@ -143,6 +160,7 @@ button {
 }
 
 .characters__logo-title {
+    position: relative;
     font-weight: 500;
     font-size: 70px;
     letter-spacing: 0.1em;
@@ -150,6 +168,30 @@ button {
     -webkit-text-stroke: 1px #ffffff;
     text-stroke: 1px #ffffff;
     writing-mode: tb-rl;
+    overflow: hidden;
+}
+
+.characters__logo-title::before {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    border-right: 10px double rgba(255, 255, 255, 0.5);
+    height: 70%;
+    width: 1px;
+    animation: moveBorder 2s infinite linear;
+}
+
+@keyframes moveBorder {
+
+    0%,
+    20% {
+        bottom: -100%;
+    }
+
+    100% {
+        bottom: 110%;
+    }
 }
 
 .characters__wrapper {
@@ -164,17 +206,41 @@ button {
     height: 520px;
 
     background-color: #1F2326;
-    background:
-        linear-gradient(135deg, transparent 14px, #1a1b1e 0);
+    clip-path: polygon(
+    14px 0,
+    1000% 0,         /* верхний правый угол - расширено вправо */
+        1000% 200%,      /* нижний правый угол - расширено вправо */
+        -1000% 200%,
+    -100% 200px
+);
+
+    cursor: pointer;
+    transition: all 1s 0.1s;
+}
+
+.character:hover {
+    background-color: var(--color-light);
+    transform: scale(1.03);
+}
+
+.character:hover .characters__img {
+    transform: translateY(20px);
 }
 
 .characters__img {
     max-width: 100%;
+    transition: 1s 0.1s;
 }
 
 .character__info {
     writing-mode: tb-rl;
     position: absolute;
+    left: 0px;
+    top: 10px;
+    transition: 1s 0.1s;
+}
+
+.character:hover .character__info {
     left: -25px;
     top: 22px;
 }
@@ -191,6 +257,12 @@ button {
     color: transparent;
     -webkit-text-stroke: 1px #ffffff;
     text-stroke: 1px #ffffff;
+    transition: 1s 0.1s;
+}
+
+.character:hover .character__name {
+    -webkit-text-stroke: 1px #1F2326;
+    text-stroke: 1px #1F2326;
 }
 
 .character__abilities {
@@ -210,6 +282,7 @@ button {
 .character__ability {
     width: 40px;
     height: 50px;
+    fill: #ffffff;
 }
 
 .abilities {
