@@ -510,7 +510,7 @@ button {
     }
 
     .header__nav-list {
-        position: absolute;
+        position: fixed;
         right: 0;
         top: 85px;
         z-index: 1000;
@@ -523,10 +523,14 @@ button {
         background-color: #1F2326;
         transform: translateX(100%);
         transition: .3s ease;
+        opacity: 0;
+        visibility: hidden;
     }
 
     .header__nav-list._active {
         transform: translateX(0);
+        opacity: 1;
+        visibility: visible;
     }
 
     .header__nav-link {
